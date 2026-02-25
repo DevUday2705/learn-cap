@@ -1,0 +1,20 @@
+
+###Get all price requests
+
+GET http://localhost:4004/odata/v4/pr/PurchaseRequisitions
+Authorization: Basic alice:alice
+
+###Get a specific price request by ID
+
+GET http://localhost:4004/odata/v4/pr/PurchaseRequisitions?$expand= items,attachments,approvalHistory,comments
+Authorization: Basic alice:alice
+
+###Create a new price request
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions
+Authorization: Basic alice:alice
+Content-Type: application/json
+
+{
+  "title": "Test PR"
+}

@@ -1,0 +1,11 @@
+VendorId,name,email,category,isActive
+V1001,Tata Consultancy Services,tcs@tcs.com,IT,true
+V1002,Infosys,infosys@infosys.com,IT,true
+V1003,Wipro,wipro@wipro.com,IT,true
+V1004,Godrej Office Supplies,godrej@office.com,Office Supplies,true
+V1005,Flipkart Wholesale,flipkart@flipkart.com,Office Supplies,true
+V1006,UrbanClap Services,urbanclap@uc.com,Services,true
+V1007,BlueDart Logistics,bluedart@logistics.com,Logistics,true
+V1008,Amazon Business,amazon@business.com,Office Supplies,true
+V1009,Quess Corp,quess@quess.com,Services,true
+V1010,JustDial Services,justdial@jd.com,Services,true

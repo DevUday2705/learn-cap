@@ -1,0 +1,6 @@
+pr_ID,lineNumber,itemDescription,quantity,uom,unitPrice,totalPrice,currency,vendor_VendorId,deliveryDate,notes
+0bcc9a6b-3536-4cd5-9129-fa4960efaa01,1,Ergonomic Chair,10,EA,5000,50000,INR,V1004,2026-03-10,For Mumbai office
+0bcc9a6b-3536-4cd5-9129-fa4960efaa02,1,Dell Latitude 3420,10,EA,70000,700000,INR,V1001,2026-03-20,For IT team
+0bcc9a6b-3536-4cd5-9129-fa4960efaa03,1,A4 Paper Ream,40,EA,200,8000,INR,V1005,2026-03-05,For Admin
+0bcc9a6b-3536-4cd5-9129-fa4960efaa04,1,AC Maintenance,5,EA,5000,25000,INR,V1006,2026-03-15,Annual contract
+0bcc9a6b-3536-4cd5-9129-fa4960efaa05,1,Team Outing Booking,1,EA,40000,40000,INR,V1010,2026-03-25,Resort booking

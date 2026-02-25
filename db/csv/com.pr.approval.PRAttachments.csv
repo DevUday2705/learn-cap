@@ -1,0 +1,6 @@
+pr_ID,fileName,mimeType,fileSize,url,uploadedBy,uploadedByName,uploadedAt,description
+0bcc9a6b-3536-4cd5-9129-fa4960efaa01,chairs-specs.pdf,application/pdf,204800,https://files.company.in/chairs-specs.pdf,EMP1001,Anil Kumar,2026-02-15T10:05:00Z,Chair specifications
+0bcc9a6b-3536-4cd5-9129-fa4960efaa02,laptops-quote.pdf,application/pdf,102400,https://files.company.in/laptops-quote.pdf,EMP1002,Meera Joshi,2026-02-16T11:10:00Z,Vendor quote
+0bcc9a6b-3536-4cd5-9129-fa4960efaa03,paper-details.pdf,application/pdf,51200,https://files.company.in/paper-details.pdf,EMP1003,Ravi Patel,2026-02-17T09:35:00Z,Paper details
+0bcc9a6b-3536-4cd5-9129-fa4960efaa04,amc-agreement.pdf,application/pdf,256000,https://files.company.in/amc-agreement.pdf,EMP1004,Shweta Rao,2026-02-18T14:10:00Z,AMC agreement
+0bcc9a6b-3536-4cd5-9129-fa4960efaa05,outing-plan.pdf,application/pdf,128000,https://files.company.in/outing-plan.pdf,EMP1005,Ajay Singh,2026-02-19T13:10:00Z,Outing plan
