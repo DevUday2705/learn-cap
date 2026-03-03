@@ -1,0 +1,14 @@
+VIEW PRService_PRLineItems AS SELECT
+  PRLineItems_0.ID,
+  PRLineItems_0.pr_ID,
+  PRLineItems_0.lineNumber,
+  PRLineItems_0.itemDescription,
+  PRLineItems_0.quantity,
+  PRLineItems_0.uom,
+  PRLineItems_0.unitPrice,
+  PRLineItems_0.totalPrice,
+  PRLineItems_0.currency,
+  PRLineItems_0.vendor_VendorId,
+  PRLineItems_0.deliveryDate,
+  PRLineItems_0.notes
+FROM com_pr_approval_PRLineItems AS PRLineItems_0

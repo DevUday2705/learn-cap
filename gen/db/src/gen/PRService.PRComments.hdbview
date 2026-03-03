@@ -1,0 +1,13 @@
+VIEW PRService_PRComments AS SELECT
+  PRComments_0.ID,
+  PRComments_0.createdAt,
+  PRComments_0.createdBy,
+  PRComments_0.modifiedAt,
+  PRComments_0.modifiedBy,
+  PRComments_0.pr_ID,
+  PRComments_0.parentComment_ID,
+  PRComments_0.authorId,
+  PRComments_0.authorName,
+  PRComments_0.commentText,
+  PRComments_0.isInternal
+FROM com_pr_approval_PRComments AS PRComments_0

@@ -2,11 +2,11 @@
 ###Get all price requests
 
 GET http://localhost:4004/odata/v4/pr/PurchaseRequisitions
-Authorization: Basic alice:alice
+Authorization: Basic dave:dave
 
 ###Get a specific price request by ID
 
-GET http://localhost:4004/odata/v4/pr/PurchaseRequisitions?$expand= items,attachments,approvalHistory,comments
+GET http://localhost:4004/odata/v4/pr/PurchaseRequisitions('2bd2a7bb-4414-4c47-8237-e401bb4119d5')?$expand=items,attachments,approvalHistory,comments
 Authorization: Basic alice:alice
 
 ###Create a new price request
@@ -17,4 +17,74 @@ Content-Type: application/json
 
 {
   "title": "Test PR"
+}
+
+
+###update a new price request
+
+PATCH http://localhost:4004/odata/v4/pr/PurchaseRequisitions('288956a3-ad06-48bd-996e-f2a3fbca10e6')
+Authorization: Basic bob:bob
+Content-Type: application/json
+
+{
+  "title": "Testing PR"
+}
+
+### Submit a price request
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions('7675a3c4-865f-4bfe-91c1-3ed2654efb41')/submit
+Authorization: Basic alice:alice
+Content-Type: application/json
+
+
+### Approve a price request
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions('e1c39cbf-8aec-4113-b66e-8e238f607436')/approve
+Authorization: Basic carol:carol
+Content-Type: application/json
+
+{
+  "comment": "Please provide more details on the requirements."
+}
+
+### Reject a price request
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions('e1c39cbf-8aec-4113-b66e-8e238f607436')/reject
+Authorization: Basic carol:carol
+Content-Type: application/json
+
+{
+  "comment": "Please provide more details on the requirements."
+}
+
+### Request input for a price request
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions('dfe1e197-df93-4986-97db-33192c65f122')/requestInput
+Authorization: Basic bob:bob
+Content-Type: application/json
+
+{
+  "message": "Please provide your Inputs.",
+  "inputProviderRole" : "INPUT_PROVIDER1"
+
+}
+
+### Input Provided
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions('dfe1e197-df93-4986-97db-33192c65f122')/provideInput
+Authorization: Basic dave:dave
+Content-Type: application/json
+
+{
+  "inputText" : "This is a sample Input that I am providing, please proceed with the request"
+}
+
+### Send Back Request
+
+POST http://localhost:4004/odata/v4/pr/PurchaseRequisitions('7675a3c4-865f-4bfe-91c1-3ed2654efb41')/sendback
+Authorization: Basic bob:bob
+Content-Type: application/json
+
+{
+  "reason" : "This is a sample Input that I am providing, please proceed with the request"
 }

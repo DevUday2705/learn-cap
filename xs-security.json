@@ -1,5 +1,26 @@
 {
-  "scopes": [],
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Initiator",
+      "description": "Initiator"
+    },
+    {
+      "name": "$XSAPPNAME.Approver1",
+      "description": "Approver1"
+    },
+    {
+      "name": "$XSAPPNAME.Approver2",
+      "description": "Approver2"
+    },
+    {
+      "name": "$XSAPPNAME.InputProvider1",
+      "description": "InputProvider1"
+    },
+    {
+      "name": "$XSAPPNAME.InputProvider2",
+      "description": "InputProvider2"
+    }
+  ],
   "attributes": [],
   "role-templates": []
 }

@@ -1,0 +1,7 @@
+VIEW PRService_CostCenters AS SELECT
+  CostCenters_0.code,
+  CostCenters_0.description,
+  CostCenters_0.department,
+  CostCenters_0.isActive
+FROM com_pr_approval_CostCenters AS CostCenters_0
+WHERE CostCenters_0.isActive = TRUE

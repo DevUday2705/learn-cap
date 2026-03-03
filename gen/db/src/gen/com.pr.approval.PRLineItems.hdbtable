@@ -1,0 +1,15 @@
+COLUMN TABLE com_pr_approval_PRLineItems (
+  ID NVARCHAR(36) NOT NULL,
+  pr_ID NVARCHAR(36),
+  lineNumber INTEGER,
+  itemDescription NVARCHAR(500),
+  quantity DECIMAL(10, 2),
+  uom NVARCHAR(6),
+  unitPrice DECIMAL(13, 3),
+  totalPrice DECIMAL(13, 3),
+  currency NVARCHAR(10) DEFAULT 'USD',
+  vendor_VendorId NVARCHAR(10),
+  deliveryDate DATE,
+  notes NVARCHAR(500),
+  PRIMARY KEY(ID)
+)

@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_PR_APPROVAL_PURCHASEREQUISITION",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.pr.approval.PurchaseRequisition.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "PRNUMBER",
+          "TITLE",
+          "DESCRIPTION",
+          "INITIATORID",
+          "INITIATORNAME",
+          "INITIATOREMAIL",
+          "PRIORITY",
+          "CATEGORY",
+          "COSTCENTER_CODE",
+          "VENDOR_VENDORID",
+          "TOTALAMOUNT",
+          "CURRENCY",
+          "REQUIREDBYDATE",
+          "SUBMITTEDAT",
+          "STATUS",
+          "CURRENTACTORROLE",
+          "CURRENTACTORID",
+          "PREVIOUSSTATUS",
+          "ASSIGNEDAP1ID",
+          "ASSIGNEDAP1NAME",
+          "ASSIGNEDAP2ID",
+          "ASSIGNEDAP2NAME",
+          "ASSIGNEDIPID",
+          "ASSIGNEDIPNAME",
+          "ASSIGNEDIPROLE",
+          "SENDBACKREASON"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "PRNUMBER": "prNumber",
+        "TITLE": "title",
+        "DESCRIPTION": "description",
+        "INITIATORID": "initiatorId",
+        "INITIATORNAME": "initiatorName",
+        "INITIATOREMAIL": "initiatorEmail",
+        "PRIORITY": "priority",
+        "CATEGORY": "category",
+        "COSTCENTER_CODE": "costCenter_code",
+        "VENDOR_VENDORID": "vendor_VendorId",
+        "TOTALAMOUNT": "totalAmount",
+        "CURRENCY": "currency",
+        "REQUIREDBYDATE": "requiredByDate",
+        "SUBMITTEDAT": "submittedAt",
+        "STATUS": "status",
+        "CURRENTACTORROLE": "currentActorRole",
+        "CURRENTACTORID": "currentActorId",
+        "PREVIOUSSTATUS": "previousStatus",
+        "ASSIGNEDAP1ID": "assignedAP1ID",
+        "ASSIGNEDAP1NAME": "assignedAP1Name",
+        "ASSIGNEDAP2ID": "assignedAP2ID",
+        "ASSIGNEDAP2NAME": "assignedAP2Name",
+        "ASSIGNEDIPID": "assignedIPId",
+        "ASSIGNEDIPNAME": "assignedIPName",
+        "ASSIGNEDIPROLE": "assignedIPRole",
+        "SENDBACKREASON": "sendBackReason"
+      }
+    }
+  ]
+}

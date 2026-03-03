@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_PR_APPROVAL_VENDORS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.pr.approval.Vendors.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "VENDORID",
+          "NAME",
+          "EMAIL",
+          "CATEGORY",
+          "ISACTIVE"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "VENDORID": "VendorId",
+        "NAME": "name",
+        "EMAIL": "email",
+        "CATEGORY": "category",
+        "ISACTIVE": "isActive"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+COLUMN TABLE com_pr_approval_PRComments (
+  ID NVARCHAR(36) NOT NULL,
+  createdAt TIMESTAMP,
+  createdBy NVARCHAR(255),
+  modifiedAt TIMESTAMP,
+  modifiedBy NVARCHAR(255),
+  pr_ID NVARCHAR(36),
+  parentComment_ID NVARCHAR(36),
+  authorId NVARCHAR(100),
+  authorName NVARCHAR(200),
+  commentText NVARCHAR(200),
+  isInternal BOOLEAN,
+  PRIMARY KEY(ID)
+)

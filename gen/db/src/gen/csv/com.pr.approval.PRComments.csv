@@ -1,0 +1,6 @@
+ID,pr_ID,parentComment_ID,authorId,authorName,commentText,isInternal,createdAt,modifiedAt
+d1e2f3a4-0001-4000-8000-000000000001,0bcc9a6b-3536-4cd5-9129-fa4960efaa01,,EMP1001,Anil Kumar,Please approve at the earliest.,false,2026-02-15T10:06:00Z,2026-02-15T10:06:00Z
+d1e2f3a4-0001-4000-8000-000000000002,0bcc9a6b-3536-4cd5-9129-fa4960efaa02,,EMP1002,Meera Joshi,Specs attached for review.,false,2026-02-16T11:12:00Z,2026-02-16T11:12:00Z
+d1e2f3a4-0001-4000-8000-000000000003,0bcc9a6b-3536-4cd5-9129-fa4960efaa03,,EMP1003,Ravi Patel,Need urgent delivery.,false,2026-02-17T09:36:00Z,2026-02-17T09:36:00Z
+d1e2f3a4-0001-4000-8000-000000000004,0bcc9a6b-3536-4cd5-9129-fa4960efaa04,,EMP1004,Shweta Rao,Please check AMC terms.,false,2026-02-18T14:12:00Z,2026-02-18T14:12:00Z
+d1e2f3a4-0001-4000-8000-000000000005,0bcc9a6b-3536-4cd5-9129-fa4960efaa05,,EMP1005,Ajay Singh,Let me know if more info needed.,false,2026-02-19T13:12:00Z,2026-02-19T13:12:00Z

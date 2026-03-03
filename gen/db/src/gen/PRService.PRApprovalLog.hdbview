@@ -1,0 +1,14 @@
+VIEW PRService_PRApprovalLog AS SELECT
+  PRApprovalLog_0.ID,
+  PRApprovalLog_0.pr_ID,
+  PRApprovalLog_0.action,
+  PRApprovalLog_0.actorId,
+  PRApprovalLog_0.actorName,
+  PRApprovalLog_0.actorRole,
+  PRApprovalLog_0.fromStatus,
+  PRApprovalLog_0.toStatus,
+  PRApprovalLog_0.comment,
+  PRApprovalLog_0.assignedToId,
+  PRApprovalLog_0.assignedToName,
+  PRApprovalLog_0.actionAt
+FROM com_pr_approval_PRApprovalLog AS PRApprovalLog_0

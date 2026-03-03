@@ -1,0 +1,13 @@
+COLUMN TABLE com_pr_approval_PRAttachments (
+  ID NVARCHAR(36) NOT NULL,
+  pr_ID NVARCHAR(36),
+  fileName NVARCHAR(244),
+  "MIMETYPE" NVARCHAR(100),
+  fileSize INTEGER,
+  url NVARCHAR(1000),
+  uploadedBy NVARCHAR(100),
+  uploadedByName NVARCHAR(100),
+  uploadedAt TIMESTAMP,
+  description NVARCHAR(500),
+  PRIMARY KEY(ID)
+)

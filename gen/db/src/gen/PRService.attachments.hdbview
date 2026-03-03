@@ -1,0 +1,12 @@
+VIEW PRService_attachments AS SELECT
+  PRAttachments_0.ID,
+  PRAttachments_0.pr_ID,
+  PRAttachments_0.fileName,
+  PRAttachments_0."MIMETYPE",
+  PRAttachments_0.fileSize,
+  PRAttachments_0.url,
+  PRAttachments_0.uploadedBy,
+  PRAttachments_0.uploadedByName,
+  PRAttachments_0.uploadedAt,
+  PRAttachments_0.description
+FROM com_pr_approval_PRAttachments AS PRAttachments_0

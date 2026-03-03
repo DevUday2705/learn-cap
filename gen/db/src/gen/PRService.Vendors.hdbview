@@ -1,0 +1,7 @@
+VIEW PRService_Vendors AS SELECT
+  Vendors_0.VendorId,
+  Vendors_0.name,
+  Vendors_0.email,
+  Vendors_0.category,
+  Vendors_0.isActive
+FROM com_pr_approval_Vendors AS Vendors_0

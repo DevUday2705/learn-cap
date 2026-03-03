@@ -1,0 +1,8 @@
+COLUMN TABLE com_pr_approval_Vendors (
+  VendorId NVARCHAR(10) NOT NULL,
+  name NVARCHAR(100),
+  email NVARCHAR(100),
+  category NVARCHAR(50),
+  isActive BOOLEAN DEFAULT TRUE,
+  PRIMARY KEY(VendorId)
+)

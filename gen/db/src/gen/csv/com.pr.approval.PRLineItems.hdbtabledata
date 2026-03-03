@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_PR_APPROVAL_PRLINEITEMS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.pr.approval.PRLineItems.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "PR_ID",
+          "LINENUMBER",
+          "ITEMDESCRIPTION",
+          "QUANTITY",
+          "UOM",
+          "UNITPRICE",
+          "TOTALPRICE",
+          "CURRENCY",
+          "VENDOR_VENDORID",
+          "DELIVERYDATE",
+          "NOTES"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "PR_ID": "pr_ID",
+        "LINENUMBER": "lineNumber",
+        "ITEMDESCRIPTION": "itemDescription",
+        "QUANTITY": "quantity",
+        "UOM": "uom",
+        "UNITPRICE": "unitPrice",
+        "TOTALPRICE": "totalPrice",
+        "CURRENCY": "currency",
+        "VENDOR_VENDORID": "vendor_VendorId",
+        "DELIVERYDATE": "deliveryDate",
+        "NOTES": "notes"
+      }
+    }
+  ]
+}

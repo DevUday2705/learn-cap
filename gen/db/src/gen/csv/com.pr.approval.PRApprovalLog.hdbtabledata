@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_PR_APPROVAL_PRAPPROVALLOG",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.pr.approval.PRApprovalLog.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "PR_ID",
+          "ACTION",
+          "ACTORID",
+          "ACTORNAME",
+          "ACTORROLE",
+          "FROMSTATUS",
+          "TOSTATUS",
+          "COMMENT",
+          "ASSIGNEDTOID",
+          "ASSIGNEDTONAME",
+          "ACTIONAT"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "PR_ID": "pr_ID",
+        "ACTION": "action",
+        "ACTORID": "actorId",
+        "ACTORNAME": "actorName",
+        "ACTORROLE": "actorRole",
+        "FROMSTATUS": "fromStatus",
+        "TOSTATUS": "toStatus",
+        "COMMENT": "comment",
+        "ASSIGNEDTOID": "assignedToId",
+        "ASSIGNEDTONAME": "assignedToName",
+        "ACTIONAT": "actionAt"
+      }
+    }
+  ]
+}

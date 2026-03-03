@@ -1,0 +1,11 @@
+code,description,department,isActive
+CC1001,Finance - Mumbai,Finance,true
+CC1002,IT - Bengaluru,IT,true
+CC1003,HR - Delhi,HR,true
+CC1004,Procurement - Chennai,Procurement,true
+CC1005,Operations - Pune,Operations,true
+CC1006,Sales - Hyderabad,Sales,true
+CC1007,Marketing - Kolkata,Marketing,true
+CC1008,Legal - Gurugram,Legal,true
+CC1009,Admin - Ahmedabad,Admin,true
+CC1010,Logistics - Noida,Logistics,true

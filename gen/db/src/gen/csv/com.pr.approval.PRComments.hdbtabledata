@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_PR_APPROVAL_PRCOMMENTS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.pr.approval.PRComments.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "PR_ID",
+          "PARENTCOMMENT_ID",
+          "AUTHORID",
+          "AUTHORNAME",
+          "COMMENTTEXT",
+          "ISINTERNAL",
+          "CREATEDAT",
+          "MODIFIEDAT"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "PR_ID": "pr_ID",
+        "PARENTCOMMENT_ID": "parentComment_ID",
+        "AUTHORID": "authorId",
+        "AUTHORNAME": "authorName",
+        "COMMENTTEXT": "commentText",
+        "ISINTERNAL": "isInternal",
+        "CREATEDAT": "createdAt",
+        "MODIFIEDAT": "modifiedAt"
+      }
+    }
+  ]
+}
