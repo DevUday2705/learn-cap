@@ -59,6 +59,32 @@ function generatePRNumber() {
 module.exports = cds.service.impl(async function () {
   const { PurchaseRequisitions } = this.entities;
 
+  this.before("READ", PurchaseRequisitions, (req) => {
+
+    const user = req.user;
+
+    // Initiator → see only their PRs
+    if (user.is("Initiator")) {
+      req.query.where({ initiatorId: user.id });
+    }
+
+    // Approver1 → see AP1 requests
+    if (user.is("Approver1")) {
+      req.query.where({ status: "PENDING_AP1" });
+    }
+
+    // Approver2 → see AP2 requests
+    if (user.is("Approver2")) {
+      req.query.where({ status: "PENDING_AP2" });
+    }
+
+    // Input Providers
+    if (user.is("InputProvider1") || user.is("InputProvider2")) {
+      req.query.where({ assignedIPId: user.id });
+    }
+
+  });
+
   this.before("CREATE", PurchaseRequisitions, async (req) => {
     const user = req.user;
 
