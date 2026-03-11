@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+    <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="PRService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="CostCenters" EntityType="PRService.CostCenters"/>
+        <EntitySet Name="Vendors" EntityType="PRService.Vendors"/>
+        <EntitySet Name="PurchaseRequisitions" EntityType="PRService.PurchaseRequisitions">
+          <NavigationPropertyBinding Path="costCenter" Target="CostCenters"/>
+          <NavigationPropertyBinding Path="vendor" Target="Vendors"/>
+          <NavigationPropertyBinding Path="items" Target="PRLineItems"/>
+          <NavigationPropertyBinding Path="attachments" Target="attachments"/>
+          <NavigationPropertyBinding Path="approvalHistory" Target="PRApprovalLog"/>
+          <NavigationPropertyBinding Path="comments" Target="PRComments"/>
+        </EntitySet>
+        <EntitySet Name="PRLineItems" EntityType="PRService.PRLineItems">
+          <NavigationPropertyBinding Path="pr" Target="PurchaseRequisitions"/>
+          <NavigationPropertyBinding Path="vendor" Target="Vendors"/>
+        </EntitySet>
+        <EntitySet Name="attachments" EntityType="PRService.attachments">
+          <NavigationPropertyBinding Path="pr" Target="PurchaseRequisitions"/>
+        </EntitySet>
+        <EntitySet Name="PRApprovalLog" EntityType="PRService.PRApprovalLog">
+          <NavigationPropertyBinding Path="pr" Target="PurchaseRequisitions"/>
+        </EntitySet>
+        <EntitySet Name="PRComments" EntityType="PRService.PRComments">
+          <NavigationPropertyBinding Path="pr" Target="PurchaseRequisitions"/>
+          <NavigationPropertyBinding Path="parentComment" Target="PRComments"/>
+        </EntitySet>
+      </EntityContainer>
+      <EntityType Name="CostCenters">
+        <Key>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="code" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="description" Type="Edm.String" MaxLength="100"/>
+        <Property Name="department" Type="Edm.String" MaxLength="20"/>
+        <Property Name="isActive" Type="Edm.Boolean" DefaultValue="true"/>
+      </EntityType>
+      <EntityType Name="Vendors">
+        <Key>
+          <PropertyRef Name="VendorId"/>
+        </Key>
+        <Property Name="VendorId" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="name" Type="Edm.String" MaxLength="100"/>
+        <Property Name="email" Type="Edm.String" MaxLength="100"/>
+        <Property Name="category" Type="Edm.String" MaxLength="50"/>
+        <Property Name="isActive" Type="Edm.Boolean" DefaultValue="true"/>
+      </EntityType>
+      <EntityType Name="PurchaseRequisitions">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="prNumber" Type="Edm.String" MaxLength="20"/>
+        <Property Name="title" Type="Edm.String" MaxLength="50"/>
+        <Property Name="description" Type="Edm.String" MaxLength="100"/>
+        <Property Name="initiatorId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="initiatorName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="initiatorEmail" Type="Edm.String" MaxLength="100"/>
+        <Property Name="priority" Type="Edm.String" MaxLength="10" DefaultValue="MEDIUM"/>
+        <Property Name="category" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="costCenter" Type="PRService.CostCenters">
+          <ReferentialConstraint Property="costCenter_code" ReferencedProperty="code"/>
+        </NavigationProperty>
+        <Property Name="costCenter_code" Type="Edm.String" MaxLength="10"/>
+        <NavigationProperty Name="vendor" Type="PRService.Vendors">
+          <ReferentialConstraint Property="vendor_VendorId" ReferencedProperty="VendorId"/>
+        </NavigationProperty>
+        <Property Name="vendor_VendorId" Type="Edm.String" MaxLength="10"/>
+        <Property Name="totalAmount" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="currency" Type="Edm.String" MaxLength="3"/>
+        <Property Name="requiredByDate" Type="Edm.Date"/>
+        <Property Name="submittedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="status" Type="Edm.String" MaxLength="30"/>
+        <Property Name="currentActorRole" Type="Edm.String" MaxLength="20"/>
+        <Property Name="currentActorId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="previousStatus" Type="Edm.String" MaxLength="30"/>
+        <Property Name="assignedAP1ID" Type="Edm.String" MaxLength="100"/>
+        <Property Name="assignedAP1Name" Type="Edm.String" MaxLength="200"/>
+        <Property Name="assignedAP2ID" Type="Edm.String" MaxLength="100"/>
+        <Property Name="assignedAP2Name" Type="Edm.String" MaxLength="200"/>
+        <Property Name="assignedIPId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="assignedIPName" Type="Edm.String" MaxLength="200"/>
+        <Property Name="assignedIPRole" Type="Edm.String" MaxLength="20"/>
+        <Property Name="sendBackReason" Type="Edm.String" MaxLength="1000"/>
+        <NavigationProperty Name="items" Type="Collection(PRService.PRLineItems)" Partner="pr">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="attachments" Type="Collection(PRService.attachments)" Partner="pr">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="approvalHistory" Type="Collection(PRService.PRApprovalLog)" Partner="pr">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="comments" Type="Collection(PRService.PRComments)" Partner="pr">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="PRLineItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="pr" Type="PRService.PurchaseRequisitions" Partner="items">
+          <ReferentialConstraint Property="pr_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="pr_ID" Type="Edm.Guid"/>
+        <Property Name="lineNumber" Type="Edm.Int32"/>
+        <Property Name="itemDescription" Type="Edm.String" MaxLength="500"/>
+        <Property Name="quantity" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="uom" Type="Edm.String" MaxLength="6"/>
+        <Property Name="unitPrice" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="totalPrice" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="currency" Type="Edm.String" MaxLength="10" DefaultValue="USD"/>
+        <NavigationProperty Name="vendor" Type="PRService.Vendors">
+          <ReferentialConstraint Property="vendor_VendorId" ReferencedProperty="VendorId"/>
+        </NavigationProperty>
+        <Property Name="vendor_VendorId" Type="Edm.String" MaxLength="10"/>
+        <Property Name="deliveryDate" Type="Edm.Date"/>
+        <Property Name="notes" Type="Edm.String" MaxLength="500"/>
+      </EntityType>
+      <EntityType Name="attachments">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="pr" Type="PRService.PurchaseRequisitions" Partner="attachments">
+          <ReferentialConstraint Property="pr_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="pr_ID" Type="Edm.Guid"/>
+        <Property Name="fileName" Type="Edm.String" MaxLength="244"/>
+        <Property Name="mimeType" Type="Edm.String" MaxLength="100"/>
+        <Property Name="fileSize" Type="Edm.Int32"/>
+        <Property Name="url" Type="Edm.String" MaxLength="1000"/>
+        <Property Name="uploadedBy" Type="Edm.String" MaxLength="100"/>
+        <Property Name="uploadedByName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="uploadedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="description" Type="Edm.String" MaxLength="500"/>
+      </EntityType>
+      <EntityType Name="PRApprovalLog">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="pr" Type="PRService.PurchaseRequisitions" Partner="approvalHistory">
+          <ReferentialConstraint Property="pr_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="pr_ID" Type="Edm.Guid"/>
+        <Property Name="action" Type="Edm.String" MaxLength="30"/>
+        <Property Name="actorId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="actorName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="actorRole" Type="Edm.String" MaxLength="20"/>
+        <Property Name="fromStatus" Type="Edm.String" MaxLength="30"/>
+        <Property Name="toStatus" Type="Edm.String" MaxLength="30"/>
+        <Property Name="comment" Type="Edm.String" MaxLength="2000"/>
+        <Property Name="assignedToId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="assignedToName" Type="Edm.String" MaxLength="200"/>
+        <Property Name="actionAt" Type="Edm.DateTimeOffset" Precision="7"/>
+      </EntityType>
+      <EntityType Name="PRComments">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="pr" Type="PRService.PurchaseRequisitions" Partner="comments">
+          <ReferentialConstraint Property="pr_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="pr_ID" Type="Edm.Guid"/>
+        <NavigationProperty Name="parentComment" Type="PRService.PRComments">
+          <ReferentialConstraint Property="parentComment_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parentComment_ID" Type="Edm.Guid"/>
+        <Property Name="authorId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="authorName" Type="Edm.String" MaxLength="200"/>
+        <Property Name="commentText" Type="Edm.String" MaxLength="200"/>
+        <Property Name="isInternal" Type="Edm.Boolean"/>
+      </EntityType>
+      <Action Name="submit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="PRService.PurchaseRequisitions"/>
+        <ReturnType Type="PRService.PurchaseRequisitions"/>
+      </Action>
+      <Action Name="approve" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="PRService.PurchaseRequisitions"/>
+        <ReturnType Type="PRService.PurchaseRequisitions"/>
+      </Action>
+      <Action Name="reject" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="PRService.PurchaseRequisitions"/>
+        <Parameter Name="comment" Type="Edm.String"/>
+        <ReturnType Type="PRService.PurchaseRequisitions"/>
+      </Action>
+      <Action Name="requestInput" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="PRService.PurchaseRequisitions"/>
+        <Parameter Name="message" Type="Edm.String"/>
+        <Parameter Name="inputProviderRole" Type="Edm.String"/>
+        <ReturnType Type="PRService.PurchaseRequisitions"/>
+      </Action>
+      <Action Name="provideInput" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="PRService.PurchaseRequisitions"/>
+        <Parameter Name="inputText" Type="Edm.String"/>
+        <ReturnType Type="PRService.PurchaseRequisitions"/>
+      </Action>
+      <Action Name="sendback" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="PRService.PurchaseRequisitions"/>
+        <Parameter Name="reason" Type="Edm.String"/>
+        <ReturnType Type="PRService.PurchaseRequisitions"/>
+      </Action>
+      <Annotations Target="PRService.PurchaseRequisitions/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/priority">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="LOW"/>
+              <PropertyValue Property="Value" String="LOW"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="MEDIUM"/>
+              <PropertyValue Property="Value" String="MEDIUM"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="HIGH"/>
+              <PropertyValue Property="Value" String="HIGH"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="URGENT"/>
+              <PropertyValue Property="Value" String="URGENT"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/status">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="DRAFT"/>
+              <PropertyValue Property="Value" String="DRAFT"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP1"/>
+              <PropertyValue Property="Value" String="PENDING_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP2"/>
+              <PropertyValue Property="Value" String="PENDING_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP1"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP2"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP1"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP2"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="APPROVED"/>
+              <PropertyValue Property="Value" String="APPROVED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+              <PropertyValue Property="Value" String="REJECTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+              <PropertyValue Property="Value" String="CANCELLED"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/currentActorRole">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INITIATOR"/>
+              <PropertyValue Property="Value" String="INITIATOR"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDER_1"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDER_1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDER_2"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDER_2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AP1"/>
+              <PropertyValue Property="Value" String="AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AP2"/>
+              <PropertyValue Property="Value" String="AP2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/previousStatus">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="DRAFT"/>
+              <PropertyValue Property="Value" String="DRAFT"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP1"/>
+              <PropertyValue Property="Value" String="PENDING_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP2"/>
+              <PropertyValue Property="Value" String="PENDING_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP1"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP2"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP1"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP2"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="APPROVED"/>
+              <PropertyValue Property="Value" String="APPROVED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+              <PropertyValue Property="Value" String="REJECTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+              <PropertyValue Property="Value" String="CANCELLED"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PurchaseRequisitions/assignedIPRole">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INITIATOR"/>
+              <PropertyValue Property="Value" String="INITIATOR"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDER_1"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDER_1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDER_2"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDER_2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AP1"/>
+              <PropertyValue Property="Value" String="AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AP2"/>
+              <PropertyValue Property="Value" String="AP2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PRLineItems/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="PRService.attachments/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="PRService.PRApprovalLog/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="PRService.PRApprovalLog/action">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SUBMITTED"/>
+              <PropertyValue Property="Value" String="SUBMITTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="APPROVED"/>
+              <PropertyValue Property="Value" String="APPROVED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+              <PropertyValue Property="Value" String="REJECTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDED"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="RESUBMITTED"/>
+              <PropertyValue Property="Value" String="RESUBMITTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+              <PropertyValue Property="Value" String="CANCELLED"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PRApprovalLog/actorRole">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INITIATOR"/>
+              <PropertyValue Property="Value" String="INITIATOR"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDER_1"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDER_1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_PROVIDER_2"/>
+              <PropertyValue Property="Value" String="INPUT_PROVIDER_2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AP1"/>
+              <PropertyValue Property="Value" String="AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="AP2"/>
+              <PropertyValue Property="Value" String="AP2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PRApprovalLog/fromStatus">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="DRAFT"/>
+              <PropertyValue Property="Value" String="DRAFT"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP1"/>
+              <PropertyValue Property="Value" String="PENDING_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP2"/>
+              <PropertyValue Property="Value" String="PENDING_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP1"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP2"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP1"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP2"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="APPROVED"/>
+              <PropertyValue Property="Value" String="APPROVED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+              <PropertyValue Property="Value" String="REJECTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+              <PropertyValue Property="Value" String="CANCELLED"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PRApprovalLog/toStatus">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="DRAFT"/>
+              <PropertyValue Property="Value" String="DRAFT"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP1"/>
+              <PropertyValue Property="Value" String="PENDING_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="PENDING_AP2"/>
+              <PropertyValue Property="Value" String="PENDING_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP1"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="INPUT_REQUESTED_BY_AP2"/>
+              <PropertyValue Property="Value" String="INPUT_REQUESTED_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP1"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="SENT_BACK_BY_AP2"/>
+              <PropertyValue Property="Value" String="SENT_BACK_BY_AP2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="APPROVED"/>
+              <PropertyValue Property="Value" String="APPROVED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+              <PropertyValue Property="Value" String="REJECTED"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+              <PropertyValue Property="Value" String="CANCELLED"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="PRService.PRComments/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="PRService.PRComments/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="PRService.PRComments/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="PRService.PRComments/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="PRService.PRComments/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

@@ -27,27 +27,37 @@
     {
       "name": "Initiator",
       "description": "Purchase Req initiator",
-      "scope-references": ["$XSAPPNAME.Initiator"]
+      "scope-references": [
+        "$XSAPPNAME.Initiator"
+      ]
     },
     {
       "name": "Approver1",
       "description": "Lervel 1 Approver",
-      "scope-references": ["$XSAPPNAME.Approver1"]
+      "scope-references": [
+        "$XSAPPNAME.Approver1"
+      ]
     },
     {
       "name": "Approver2",
       "description": "Can approve or reject the request",
-      "scope-references": ["$XSAPPNAME.Approver2"]
+      "scope-references": [
+        "$XSAPPNAME.Approver2"
+      ]
     },
     {
       "name": "InputProvider1",
       "description": "Input Providers 1",
-      "scope-references": ["$XSAPPNAME.InputProvider1"]
+      "scope-references": [
+        "$XSAPPNAME.InputProvider1"
+      ]
     },
     {
       "name": "InputProvider2",
       "description": "Input Provider 2",
-      "scope-references": ["$XSAPPNAME.InputProvider2"]
+      "scope-references": [
+        "$XSAPPNAME.InputProvider2"
+      ]
     }
   ],
   "attributes": [
@@ -69,7 +79,8 @@
   ],
   "oauth2-configuration": {
     "token-validity": 900,
-    "redirect-uris": ["https://*.cfapps.cf.us10-001.hana.ondemand.com"]
-  },
-  "xsenabledsyncservice": "true"
+    "redirect-uris": [
+      "https://*.cfapps.us10-001.hana.ondemand.com/login/callback"
+    ]
+  }
 }

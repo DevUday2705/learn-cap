@@ -1,0 +1,2362 @@
+{
+  "namespace": "com.pr.approval",
+  "definitions": {
+    "com.pr.approval.PRStatus": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 30,
+      "enum": {
+        "DRAFT": {
+          "val": "DRAFT"
+        },
+        "PENDING_AP1": {
+          "val": "PENDING_AP1"
+        },
+        "PENDING_AP2": {
+          "val": "PENDING_AP2"
+        },
+        "INPUT_REQUESTED_BY_AP1": {
+          "val": "INPUT_REQUESTED_BY_AP1"
+        },
+        "INPUT_REQUESTED_BY_AP2": {
+          "val": "INPUT_REQUESTED_BY_AP2"
+        },
+        "SENT_BACK_BY_AP1": {
+          "val": "SENT_BACK_BY_AP1"
+        },
+        "SENT_BACK_BY_AP2": {
+          "val": "SENT_BACK_BY_AP2"
+        },
+        "APPROVED": {
+          "val": "APPROVED"
+        },
+        "REJECTED": {
+          "val": "REJECTED"
+        },
+        "CANCELLED": {
+          "val": "CANCELLED"
+        }
+      }
+    },
+    "com.pr.approval.PRAction": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 30,
+      "enum": {
+        "SUBMITTED": {
+          "val": "SUBMITTED"
+        },
+        "APPROVED": {
+          "val": "APPROVED"
+        },
+        "REJECTED": {
+          "val": "REJECTED"
+        },
+        "INPUT_REQUESTED": {
+          "val": "INPUT_REQUESTED"
+        },
+        "INPUT_PROVIDED": {
+          "val": "INPUT_PROVIDED"
+        },
+        "RESUBMITTED": {
+          "val": "RESUBMITTED"
+        },
+        "CANCELLED": {
+          "val": "CANCELLED"
+        }
+      }
+    },
+    "com.pr.approval.ActorRole": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 20,
+      "enum": {
+        "INITIATOR": {
+          "val": "INITIATOR"
+        },
+        "INPUT_PROVIDER_1": {
+          "val": "INPUT_PROVIDER_1"
+        },
+        "INPUT_PROVIDER_2": {
+          "val": "INPUT_PROVIDER_2"
+        },
+        "AP1": {
+          "val": "AP1"
+        },
+        "AP2": {
+          "val": "AP2"
+        }
+      }
+    },
+    "com.pr.approval.Priority": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 10,
+      "enum": {
+        "LOW": {
+          "val": "LOW"
+        },
+        "MEDIUM": {
+          "val": "MEDIUM"
+        },
+        "HIGH": {
+          "val": "HIGH"
+        },
+        "URGENT": {
+          "val": "URGENT"
+        }
+      }
+    },
+    "com.pr.approval.CostCenters": {
+      "kind": "entity",
+      "elements": {
+        "code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "department": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "isActive": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        }
+      }
+    },
+    "com.pr.approval.Vendors": {
+      "kind": "entity",
+      "elements": {
+        "VendorId": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "email": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "isActive": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        }
+      }
+    },
+    "com.pr.approval.PurchaseRequisition": {
+      "kind": "entity",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "prNumber": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "initiatorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "initiatorName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "initiatorEmail": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "priority": {
+          "type": "com.pr.approval.Priority",
+          "length": 10,
+          "default": {
+            "val": "MEDIUM"
+          }
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "costCenter": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.CostCenters",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "vendor": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.Vendors",
+          "keys": [
+            {
+              "ref": [
+                "VendorId"
+              ]
+            }
+          ]
+        },
+        "totalAmount": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "currency": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "requiredByDate": {
+          "type": "cds.Date"
+        },
+        "submittedAt": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "currentActorRole": {
+          "type": "com.pr.approval.ActorRole",
+          "length": 20
+        },
+        "currentActorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "previousStatus": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "assignedAP1ID": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedAP1Name": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "assignedAP2ID": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedAP2Name": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "assignedIPId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedIPName": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "assignedIPRole": {
+          "type": "com.pr.approval.ActorRole",
+          "length": 20
+        },
+        "sendBackReason": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "com.pr.approval.PRLineItems",
+          "on": [
+            {
+              "ref": [
+                "items",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "attachments": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "com.pr.approval.PRAttachments",
+          "on": [
+            {
+              "ref": [
+                "attachments",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "approvalHistory": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "com.pr.approval.PRApprovalLog",
+          "on": [
+            {
+              "ref": [
+                "approvalHistory",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "comments": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "com.pr.approval.PRComments",
+          "on": [
+            {
+              "ref": [
+                "comments",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "com.pr.approval.PRLineItems": {
+      "kind": "entity",
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.PurchaseRequisition",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "lineNumber": {
+          "type": "cds.Integer"
+        },
+        "itemDescription": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "quantity": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "uom": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "unitPrice": {
+          "type": "cds.Decimal",
+          "precision": 13,
+          "scale": 3
+        },
+        "totalPrice": {
+          "type": "cds.Decimal",
+          "precision": 13,
+          "scale": 3
+        },
+        "currency": {
+          "type": "cds.String",
+          "length": 10,
+          "default": {
+            "val": "USD"
+          }
+        },
+        "vendor": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.Vendors",
+          "keys": [
+            {
+              "ref": [
+                "VendorId"
+              ]
+            }
+          ]
+        },
+        "deliveryDate": {
+          "type": "cds.Date"
+        },
+        "notes": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "com.pr.approval.PRAttachments": {
+      "kind": "entity",
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.PurchaseRequisition",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "fileName": {
+          "type": "cds.String",
+          "length": 244
+        },
+        "mimeType": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "fileSize": {
+          "type": "cds.Integer"
+        },
+        "url": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "uploadedBy": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "uploadedByName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "uploadedAt": {
+          "type": "cds.Timestamp"
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "com.pr.approval.PRApprovalLog": {
+      "kind": "entity",
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.PurchaseRequisition",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "action": {
+          "type": "com.pr.approval.PRAction",
+          "length": 30
+        },
+        "actorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "actorName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "actorRole": {
+          "type": "com.pr.approval.ActorRole",
+          "length": 20
+        },
+        "fromStatus": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "toStatus": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "comment": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "assignedToId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedToName": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "actionAt": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "com.pr.approval.PRComments": {
+      "kind": "entity",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.PurchaseRequisition",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "parentComment": {
+          "type": "cds.Association",
+          "target": "com.pr.approval.PRComments",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "authorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "authorName": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "commentText": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "isInternal": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "PRService": {
+      "@source": "srv/pr-srv.cds",
+      "kind": "service"
+    },
+    "PRService.CostCenters": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.CostCenters"
+          ]
+        },
+        "where": [
+          {
+            "ref": [
+              "isActive"
+            ]
+          },
+          "=",
+          {
+            "val": true
+          }
+        ]
+      },
+      "elements": {
+        "code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "department": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "isActive": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        }
+      }
+    },
+    "PRService.Vendors": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.Vendors"
+          ]
+        }
+      },
+      "elements": {
+        "VendorId": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "email": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "isActive": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        }
+      }
+    },
+    "PRService.PurchaseRequisitions": {
+      "kind": "entity",
+      "@restrict": [
+        {
+          "grant": [
+            "CREATE",
+            "READ",
+            "submit",
+            "UPDATE"
+          ],
+          "to": "Initiator"
+        },
+        {
+          "grant": [
+            "READ",
+            "UPDATE"
+          ],
+          "to": "Initiator"
+        },
+        {
+          "grant": [
+            "READ",
+            "UPDATE",
+            "approve",
+            "reject",
+            "requestInput",
+            "sendback"
+          ],
+          "to": "Approver1"
+        },
+        {
+          "grant": [
+            "READ",
+            "UPDATE",
+            "approve",
+            "reject",
+            "requestInput",
+            "sendback"
+          ],
+          "to": "Approver2",
+          "where": "assignedIPId = $user",
+          "_where": "[{\"ref\":[\"assignedIPId\"]},\"=\",{\"ref\":[\"$user\"]}]"
+        },
+        {
+          "grant": [
+            "READ",
+            "UPDATE",
+            "provideInput"
+          ],
+          "to": "InputProvider1"
+        },
+        {
+          "grant": [
+            "READ",
+            "UPDATE",
+            "provideInput"
+          ],
+          "to": "InputProvider2"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.PurchaseRequisition"
+          ]
+        },
+        "columns": [
+          "*",
+          {
+            "ref": [
+              "items"
+            ]
+          },
+          {
+            "ref": [
+              "attachments"
+            ]
+          },
+          {
+            "ref": [
+              "approvalHistory"
+            ]
+          },
+          {
+            "ref": [
+              "comments"
+            ]
+          }
+        ]
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "prNumber": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "initiatorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "initiatorName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "initiatorEmail": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "priority": {
+          "type": "com.pr.approval.Priority",
+          "length": 10,
+          "default": {
+            "val": "MEDIUM"
+          }
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "costCenter": {
+          "type": "cds.Association",
+          "target": "PRService.CostCenters",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "vendor": {
+          "type": "cds.Association",
+          "target": "PRService.Vendors",
+          "keys": [
+            {
+              "ref": [
+                "VendorId"
+              ]
+            }
+          ]
+        },
+        "totalAmount": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "currency": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "requiredByDate": {
+          "type": "cds.Date"
+        },
+        "submittedAt": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "currentActorRole": {
+          "type": "com.pr.approval.ActorRole",
+          "length": 20
+        },
+        "currentActorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "previousStatus": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "assignedAP1ID": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedAP1Name": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "assignedAP2ID": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedAP2Name": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "assignedIPId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedIPName": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "assignedIPRole": {
+          "type": "com.pr.approval.ActorRole",
+          "length": 20
+        },
+        "sendBackReason": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "PRService.PRLineItems",
+          "on": [
+            {
+              "ref": [
+                "items",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "attachments": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "PRService.attachments",
+          "on": [
+            {
+              "ref": [
+                "attachments",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "approvalHistory": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "PRService.PRApprovalLog",
+          "on": [
+            {
+              "ref": [
+                "approvalHistory",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "comments": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "PRService.PRComments",
+          "on": [
+            {
+              "ref": [
+                "comments",
+                "pr"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      },
+      "actions": {
+        "submit": {
+          "kind": "action",
+          "@requires": "Initiator",
+          "returns": {
+            "type": "PRService.PurchaseRequisitions"
+          }
+        },
+        "approve": {
+          "kind": "action",
+          "@requires": [
+            "Approver1",
+            "Approver2"
+          ],
+          "returns": {
+            "type": "PRService.PurchaseRequisitions"
+          }
+        },
+        "reject": {
+          "kind": "action",
+          "@requires": [
+            "Approver1",
+            "Approver2"
+          ],
+          "params": {
+            "comment": {
+              "type": "cds.String"
+            }
+          },
+          "returns": {
+            "type": "PRService.PurchaseRequisitions"
+          }
+        },
+        "requestInput": {
+          "kind": "action",
+          "@requires": [
+            "Approver1",
+            "Approver2"
+          ],
+          "params": {
+            "message": {
+              "type": "cds.String"
+            },
+            "inputProviderRole": {
+              "type": "cds.String"
+            }
+          },
+          "returns": {
+            "type": "PRService.PurchaseRequisitions"
+          }
+        },
+        "provideInput": {
+          "kind": "action",
+          "@requires": [
+            "InputProvider1",
+            "InputProvider2"
+          ],
+          "params": {
+            "inputText": {
+              "type": "cds.String"
+            }
+          },
+          "returns": {
+            "type": "PRService.PurchaseRequisitions"
+          }
+        },
+        "sendback": {
+          "kind": "action",
+          "@requires": [
+            "Approver1",
+            "Approver2"
+          ],
+          "params": {
+            "reason": {
+              "type": "cds.String"
+            }
+          },
+          "returns": {
+            "type": "PRService.PurchaseRequisitions"
+          }
+        }
+      }
+    },
+    "PRService.PRLineItems": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.PRLineItems"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "PRService.PurchaseRequisitions",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "lineNumber": {
+          "type": "cds.Integer"
+        },
+        "itemDescription": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "quantity": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "uom": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "unitPrice": {
+          "type": "cds.Decimal",
+          "precision": 13,
+          "scale": 3
+        },
+        "totalPrice": {
+          "type": "cds.Decimal",
+          "precision": 13,
+          "scale": 3
+        },
+        "currency": {
+          "type": "cds.String",
+          "length": 10,
+          "default": {
+            "val": "USD"
+          }
+        },
+        "vendor": {
+          "type": "cds.Association",
+          "target": "PRService.Vendors",
+          "keys": [
+            {
+              "ref": [
+                "VendorId"
+              ]
+            }
+          ]
+        },
+        "deliveryDate": {
+          "type": "cds.Date"
+        },
+        "notes": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "PRService.attachments": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.PRAttachments"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "PRService.PurchaseRequisitions",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "fileName": {
+          "type": "cds.String",
+          "length": 244
+        },
+        "mimeType": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "fileSize": {
+          "type": "cds.Integer"
+        },
+        "url": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "uploadedBy": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "uploadedByName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "uploadedAt": {
+          "type": "cds.Timestamp"
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "PRService.PRApprovalLog": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.PRApprovalLog"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "PRService.PurchaseRequisitions",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "action": {
+          "type": "com.pr.approval.PRAction",
+          "length": 30
+        },
+        "actorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "actorName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "actorRole": {
+          "type": "com.pr.approval.ActorRole",
+          "length": 20
+        },
+        "fromStatus": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "toStatus": {
+          "type": "com.pr.approval.PRStatus",
+          "length": 30
+        },
+        "comment": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "assignedToId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "assignedToName": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "actionAt": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "PRService.PRComments": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "com.pr.approval.PRComments"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "pr": {
+          "type": "cds.Association",
+          "target": "PRService.PurchaseRequisitions",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "parentComment": {
+          "type": "cds.Association",
+          "target": "PRService.PRComments",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "authorId": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "authorName": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "commentText": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "isInternal": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "Language": {
+      "kind": "type",
+      "@title": "{i18n>Language}",
+      "@description": "{i18n>LanguageCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Languages",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Currency": {
+      "kind": "type",
+      "@title": "{i18n>Currency}",
+      "@description": "{i18n>CurrencyCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Currencies",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Country": {
+      "kind": "type",
+      "@title": "{i18n>Country}",
+      "@description": "{i18n>CountryCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Countries",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Timezone": {
+      "kind": "type",
+      "type": "cds.Association",
+      "target": "sap.common.Timezones",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "sap.common": {
+      "kind": "context"
+    },
+    "sap.common.Locale": {
+      "kind": "type",
+      "@title": "{i18n>LanguageCode}",
+      "type": "cds.String",
+      "length": 14
+    },
+    "sap.common.Languages": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Countries": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Currencies": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Timezones": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.CodeList": {
+      "kind": "aspect",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.common.TextsAspect": {
+      "kind": "aspect",
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.FlowHistory": {
+      "kind": "aspect",
+      "@cds.persistence.skip": "if-unused",
+      "elements": {
+        "transitions_": {
+          "@odata.draft.enabled": false,
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "targetAspect": {
+            "elements": {
+              "timestamp": {
+                "@cds.on.insert": {
+                  "=": "$now"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedAt}",
+                "@readonly": true,
+                "key": true,
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdAt"
+                  ]
+                }
+              },
+              "user": {
+                "@cds.on.insert": {
+                  "=": "$user"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedBy}",
+                "@readonly": true,
+                "@description": "{i18n>UserID.Description}",
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdBy"
+                  ]
+                },
+                "length": 255
+              },
+              "status": {
+                "type": "cds.String"
+              },
+              "comment": {
+                "type": "cds.String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "cuid": {
+      "kind": "aspect",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "managed": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        }
+      }
+    },
+    "temporal": {
+      "kind": "aspect",
+      "elements": {
+        "validFrom": {
+          "@cds.valid.from": true,
+          "type": "cds.Timestamp"
+        },
+        "validTo": {
+          "@cds.valid.to": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "User": {
+      "kind": "type",
+      "@title": "{i18n>UserID}",
+      "@description": "{i18n>UserID.Description}",
+      "type": "cds.String",
+      "length": 255
+    },
+    "sap.common.Languages.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.Countries.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Currencies.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Timezones.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.7.3",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

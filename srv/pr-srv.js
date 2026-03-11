@@ -1,20 +1,20 @@
 const cds = require("@sap/cds");
 const { to } = require("@sap/cds/lib/srv/cds-connect");
 const APPROVER1 = {
-  id: "bob",
+  id: "uday.kulkarni@sumodigitech.com",
   name: "Bob Smith",
   role: "Approver1",
 };
 
 const APPROVER2 = {
-  id: "carol",
+  id: "uday.kulkarni@sumodigitech.com",
   name: "Carol White",
   role: "Approver2",
 };
 
 const INPUT_PROVIDERS = {
-  INPUT_PROVIDER1: { id: "dave", name: "Dave Brown", role: "InputProvider1" },
-  INPUT_PROVIDER2: { id: "eve", name: "Eve Davis", role: "InputProvider2" },
+  INPUT_PROVIDER1: { id: "uday.kulkarni@sumodigitech.com", name: "Dave Brown", role: "InputProvider1" },
+  INPUT_PROVIDER2: { id: "uday.kulkarni@sumodigitech.com", name: "Eve Davis", role: "InputProvider2" },
 };
 
 async function writeLog(

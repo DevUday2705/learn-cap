@@ -1,0 +1,84 @@
+{
+  "name": "purchase-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "[development]": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "roles": [
+                "Initiator"
+              ],
+              "userAttributes": {
+                "email": "alice@company.com",
+                "displayName": "Alice Johnson"
+              }
+            },
+            "bob": {
+              "password": "bob",
+              "roles": [
+                "Approver1"
+              ],
+              "userAttributes": {
+                "email": "bob@company.com",
+                "displayName": "Bob Smith"
+              }
+            },
+            "carol": {
+              "password": "carol",
+              "roles": [
+                "Approver2"
+              ],
+              "userAttributes": {
+                "email": "carol@company.com",
+                "displayName": "Carol White"
+              }
+            },
+            "dave": {
+              "password": "dave",
+              "roles": [
+                "InputProvider1"
+              ],
+              "userAttributes": {
+                "email": "dave@company.com",
+                "displayName": "Dave Brown"
+              }
+            },
+            "eve": {
+              "password": "eve",
+              "roles": [
+                "InputProvider2"
+              ],
+              "userAttributes": {
+                "email": "eve@company.com",
+                "displayName": "Eve Davis"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
